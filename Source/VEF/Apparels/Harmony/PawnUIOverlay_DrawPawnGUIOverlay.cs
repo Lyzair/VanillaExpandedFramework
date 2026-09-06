@@ -12,7 +12,7 @@ namespace VEF.Apparels
 		public static bool GhillieException(PawnUIOverlay __instance, Pawn ___pawn)
 		{
 			bool flag;
-			if (___pawn.Faction.HostileTo(Faction.OfPlayer) && ___pawn.apparel != null && ___pawn.apparel.WornApparel != null)
+			if (___pawn.Faction != null && ___pawn.Faction.HostileTo(Faction.OfPlayer) && ___pawn.apparel != null && ___pawn.apparel.WornApparel != null)
 			{
 				flag = StaticCollectionsClass.camouflaged_pawns.Contains(___pawn);
 			}
