@@ -90,7 +90,20 @@ namespace VEF.Graphics
         public override void ExposeData()
         {
             base.ExposeData();
+            if (Scribe.mode == LoadSaveMode.Saving)
+                RemoveDeadKeys();
             Scribe_Collections.Look(ref taggedItems, "taggedItems", LookMode.Reference, LookMode.Deep, ref taggedItemsKeys, ref taggedItemsValues);
+        }
+
+        // Keys are saved by reference; a removed faction or discarded thing is not saved, so its entry would load
+        // as "Could not resolve reference" + "Null key while loading dictionary". Drop such entries before saving.
+        private void RemoveDeadKeys()
+        {
+            if (taggedItems == null) return;
+            var factions = Find.FactionManager?.AllFactionsListForReading;
+            taggedItems.RemoveAll(kv => kv.Key == null
+                || (kv.Key is RimWorld.Faction faction && factions != null && !factions.Contains(faction))
+                || (kv.Key is Thing thing && thing.Discarded));
         }
 
         private List<ILoadReferenceable> taggedItemsKeys;
