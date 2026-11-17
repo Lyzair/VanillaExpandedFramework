@@ -12,7 +12,7 @@ namespace KCSG
         {
             public static void Postfix(Settlement __instance, ref MapGeneratorDef __result)
             {
-                if (__instance != null && __instance.Faction != null && __instance.Faction != Faction.OfPlayer)
+                if (__instance != null && __instance.Faction != null && !__instance.Faction.IsPlayer)
                 {
                     if (__instance.Faction.def.HasModExtension<CustomGenOption>())
                     {

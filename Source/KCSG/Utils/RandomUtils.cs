@@ -26,13 +26,12 @@ namespace KCSG
             if (all.NullOrEmpty())
                 return null;
 
-            var player = Faction.OfPlayer;
             var list = new List<Faction>();
 
             for (int i = 0; i < all.Count; i++)
             {
                 var fac = all[i];
-                if (fac != player && fac.HostileTo(faction))
+                if (!fac.IsPlayer && fac.HostileTo(faction))
                     list.Add(fac);
             }
 
@@ -57,13 +56,12 @@ namespace KCSG
             if (all.NullOrEmpty())
                 return null;
 
-            var player = Faction.OfPlayer;
             var list = new List<Faction>();
 
             for (int i = 0; i < all.Count; i++)
             {
                 var fac = all[i];
-                if (fac != player)
+                if (!fac.IsPlayer)
                     list.Add(fac);
             }
 

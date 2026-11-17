@@ -67,7 +67,7 @@ namespace KCSG
             }
 
             // Get faction
-            Faction faction = map.ParentFaction == null || map.ParentFaction == Faction.OfPlayer ? Find.FactionManager.RandomEnemyFaction() : map.ParentFaction;
+            Faction faction = map.ParentFaction == null || map.ParentFaction.IsPlayer ? Find.FactionManager.RandomEnemyFaction() : map.ParentFaction;
 
             // Get settlement size
             int width = single ? GenOption.structureLayout.sizes.x : GenOption.settlementLayout.settlementSize.x;

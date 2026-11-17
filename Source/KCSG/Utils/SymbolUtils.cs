@@ -308,7 +308,7 @@ namespace KCSG
             if (thing is Building_Crate crate)
             {
                 List<Thing> innerThings = new List<Thing>();
-                if (faction == Faction.OfPlayer && symbol.thingSetMakerDefForPlayer != null)
+                if (faction != null && faction.IsPlayer && symbol.thingSetMakerDefForPlayer != null)
                 {
                     innerThings = symbol.thingSetMakerDefForPlayer.root.Generate(new ThingSetMakerParams());
                 }
@@ -444,7 +444,7 @@ namespace KCSG
         private static Pawn GeneratePawnForContainer(SymbolDef temp, Map map)
         {
             var faction = temp.spawnPartOfFaction ? map.ParentFaction : null;
-            if (temp.containPawnKindForPlayerAnyOf.Count > 0 && faction == Faction.OfPlayer)
+            if (temp.containPawnKindForPlayerAnyOf.Count > 0 && faction != null && faction.IsPlayer)
             {
                 return PawnGenerator.GeneratePawn(new PawnGenerationRequest(temp.containPawnKindForPlayerAnyOf.RandomElement(), faction, forceGenerateNewPawn: true));
             }
@@ -462,7 +462,7 @@ namespace KCSG
         private static void SpawnMortar(Thing thing, Faction faction, Map map, ICollection<Thing> spawnedThings)
         {
             // Prevent spawning new colonists
-            if (faction == Faction.OfPlayer)
+            if (faction != null && faction.IsPlayer)
                 return;
 
             if (thing?.def?.building?.buildingTags?.Count > 0)
