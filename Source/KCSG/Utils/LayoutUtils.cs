@@ -335,7 +335,7 @@ namespace KCSG
             {
                 if (things[i] is Thing thing && thing.Spawned)
                 {
-                    if (thing is Pawn p && p.Faction != mapFaction && p.Faction != player)
+                    if (thing is Pawn p && p.Faction != mapFaction && p.Faction != player && !(p.Faction?.IsPlayer ?? false))
                     {
                         thing.DeSpawn();
                     }
